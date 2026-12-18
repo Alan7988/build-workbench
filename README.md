@@ -46,7 +46,33 @@ npx skills add Alan7988/build-workbench
 
 ### 方式二：Git 克隆到本地 Skills 目录
 
-根据你使用的 AI 客户端，把本仓库克隆到对应的 `skills/build-workbench` 目录即可：
+按终端和客户端选择一组命令运行即可。项目级安装请先进入目标项目的根目录。
+
+#### Windows PowerShell 5.1 和 PowerShell 7
+
+Windows PowerShell 5.1 可能把 `~` 当成普通文件夹名，导致下载成功后客户端仍找不到 Skill。下面的命令会优先使用你配置的目录，未配置时使用当前用户的默认目录。
+
+**Codex**
+
+```powershell
+$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$env:USERPROFILE\.codex" }
+git clone https://github.com/Alan7988/build-workbench.git "$codexDir\skills\build-workbench"
+```
+
+**Claude Code**
+
+```powershell
+$claudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }
+git clone https://github.com/Alan7988/build-workbench.git "$claudeDir\skills\build-workbench"
+```
+
+**Antigravity / 通用项目级安装**
+
+```powershell
+git clone https://github.com/Alan7988/build-workbench.git .agents/skills/build-workbench
+```
+
+#### Git Bash、macOS 和 Linux（默认目录）
 
 ```bash
 # 1. Codex
@@ -58,8 +84,6 @@ git clone https://github.com/Alan7988/build-workbench.git ~/.claude/skills/build
 # 3. Antigravity / 通用项目级 .agents 规范
 git clone https://github.com/Alan7988/build-workbench.git .agents/skills/build-workbench
 ```
-
-> Windows 用户如果习惯把工具放到非系统盘（如 `D:\`），克隆到你对应的 `skills\build-workbench` 目录即可。
 
 ---
 
