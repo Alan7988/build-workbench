@@ -1,0 +1,4 @@
+interface:
+  display_name: "易造 · 工作台构建师"
+  short_description: "从一次真实操作搭出可复用的工作台，换一份输入验证能否独立完成"
+  default_prompt: "用 $build-workbench 把我反复做的事情搭成工作台。先还原上一次怎么做，保留需要我判断的步骤，再换一份输入验证。"
