@@ -6,6 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F0B828.svg)](LICENSE)
 [![Skill Only](https://img.shields.io/badge/Scope-Skill%20Only-111827.svg)](#开源范围说明)
+[![Douyin nAI](https://img.shields.io/badge/Douyin-%40nAI-111827.svg)](#一起交流--晒出你的-workbench)
 
 ---
 
@@ -107,6 +108,7 @@ build-workbench/
 如果你用这个 Skill 给自己造出了顺手的本地 Workbench（哪怕是很小的日常工具，比如清理磁盘、整理笔记、审图、剪片、抓数据），非常欢迎你来和大家一起交流：
 
 - **GitHub**：直接在 [Discussions](https://github.com/Alan7988/build-workbench/discussions) 或 [Issues](https://github.com/Alan7988/build-workbench/issues) 里发截图、聊你踩过的坑、分享你的魔改思路，也欢迎提 PR 一起打磨这套方法。
+- **抖音**：搜索 **`nAI`**（抖音号 `nAI_yilan0729`），在视频评论区晒出你的作品，或留言点单你平时最烦的重复活！
 
 如果这个 Skill 帮你省下了哪怕半小时的重复折腾，欢迎点一颗 **Star** 支持一下。
 
