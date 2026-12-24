@@ -1,0 +1,2 @@
+portable/*.txt text eol=lf
+portable/*.zip binary
