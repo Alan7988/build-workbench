@@ -10,6 +10,16 @@
 
 ---
 
+## 复制这一段发给你的 AI
+
+```text
+请帮我安装 https://github.com/Alan7988/build-workbench 的 build-workbench。读取仓库根目录 INSTALL.md，按当前客户端的实际能力选择安装方式，保留已有修改，安装后验证能否调用。如果只能读取 GitHub，就加载 portable/workbench.txt 在本次对话使用。请明确告诉我是否已永久安装、是否已识别。
+```
+
+[查看安装与验证步骤](INSTALL.md) · [直接下载技能包](https://github.com/Alan7988/build-workbench/raw/refs/heads/main/portable/build-workbench.zip)
+
+连接 GitHub 后，能管理本地技能的客户端可执行安装。只能读仓库的聊天助手可在当前对话使用，跨会话保留取决于客户端支持。
+
 ## 开源范围说明
 
 > **本仓库目前仅开源 `build-workbench` 这一个工作台搭建母 Skill**（不含具体业务工作台源码）。
@@ -61,48 +71,9 @@
 npx skills add Alan7988/build-workbench
 ```
 
-### 方式二：Git 克隆到本地 Skills 目录
+### 方式二：由 AI 自动选择安装路径
 
-按终端和客户端选择一组命令运行即可。项目级安装请先进入目标项目的根目录。
-
-#### Windows PowerShell 5.1 和 PowerShell 7
-
-Windows PowerShell 5.1 可能把 `~` 当成普通文件夹名，导致下载成功后客户端仍找不到 Skill。下面的命令会优先使用你配置的目录，未配置时使用当前用户的默认目录。
-
-**Codex**
-
-```powershell
-$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$env:USERPROFILE\.codex" }
-git clone https://github.com/Alan7988/build-workbench.git "$codexDir\skills\build-workbench"
-```
-
-**Claude Code**
-
-```powershell
-$claudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }
-git clone https://github.com/Alan7988/build-workbench.git "$claudeDir\skills\build-workbench"
-```
-
-**Antigravity / 通用项目级安装**
-
-```powershell
-git clone https://github.com/Alan7988/build-workbench.git .agents/skills/build-workbench
-```
-
-#### Git Bash、macOS 和 Linux（默认目录）
-
-```bash
-# 1. Codex
-git clone https://github.com/Alan7988/build-workbench.git ~/.codex/skills/build-workbench
-
-# 2. Claude Code
-git clone https://github.com/Alan7988/build-workbench.git ~/.claude/skills/build-workbench
-
-# 3. Antigravity / 通用项目级 .agents 规范
-git clone https://github.com/Alan7988/build-workbench.git .agents/skills/build-workbench
-```
-
----
+将顶部提示词交给 AI，或按 [INSTALL.md](INSTALL.md) 执行。已有同名技能会先检查，安装器不会覆盖现有文件。安装后请确认客户端能识别该技能。
 
 ## 怎么开始用？（直接复制开聊）
 
@@ -138,6 +109,8 @@ git clone https://github.com/Alan7988/build-workbench.git .agents/skills/build-w
 build-workbench/
 ├── SKILL.md                   # 主技能说明书（5 步工作流产品化与软件落地总纲）
 ├── portable/                  # 可复制提示词、完整 TXT 与独立 ZIP
+├── INSTALL.md                 # 通用安装与验证指南
+├── scripts/install.py         # 本地安装及只读核验
 ├── scripts/package.py         # 维护者生成与校验通用版
 ├── agents/
 │   └── openai.yaml            # Codex / Agent 元信息与默认触发提示
