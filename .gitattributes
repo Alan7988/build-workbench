@@ -1,2 +1,5 @@
 portable/*.txt text eol=lf
 portable/*.zip binary
+assets/*.png binary
+assets/*.html text eol=lf
+assets/*.js text eol=lf

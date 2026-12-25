@@ -3,7 +3,7 @@
 复制下方文字发给自己的 AI。无需把账号、密码或令牌发到对话里。
 
 ```text
-请帮我安装 https://github.com/Alan7988/build-workbench 的 build-workbench。读取仓库根目录 INSTALL.md，按当前客户端的实际能力选择安装方式，保留已有修改，安装后验证能否调用。如果只能读取 GitHub，就加载 portable/workbench.txt 在本次对话使用。请明确告诉我是否已永久安装、是否已识别。
+请帮我安装 https://github.com/Alan7988/build-workbench 的 build-workbench。先读 INSTALL.md，按当前客户端的能力安装并验证，保留已有修改。只能读仓库时，在本次对话使用 portable/workbench.txt，读不全就用 portable/quick-start.txt。请说明装到了哪里、客户端是否识别，或是否仅本次有效。
 ```
 
 ## 给执行安装的 AI
@@ -29,4 +29,13 @@ python scripts/install.py --skills-dir "/absolute/path/to/skills"
 
 ## 只读对话
 
-DeepSeek、豆包、WorkBuddy 或其他客户端如只能读文件，直接读取[完整通用文本](https://raw.githubusercontent.com/Alan7988/build-workbench/main/portable/workbench.txt)，也可通过连接器按仓库路径取文件。上下文不足时读[精简提示词](portable/quick-start.txt)。无法访问时请用户上传文本。只有客户端明确支持并获准保存时，才将材料保存为项目知识，说明适用范围。无需为此申请整个账号的写权限。
+DeepSeek、豆包、WorkBuddy 或其他客户端如只能读文件，直接读取[完整通用文本](https://raw.githubusercontent.com/Alan7988/build-workbench/main/portable/workbench.txt)，也可通过连接器按仓库路径取文件。若全文被截断，改用[精简提示词](https://raw.githubusercontent.com/Alan7988/build-workbench/main/portable/quick-start.txt)，用实际需求替换最后一行。无法访问时请用户上传文本。只有客户端明确支持并获准保存时，才将材料保存为项目知识，说明适用范围。无需为此申请整个账号的写权限。
+
+三种入口共用同一组四步界面要求。完整 TXT 含两份界面示例的文字说明和可选的网页微动函数，可单独使用。支持读图时可选看[画布](assets/pattern.png)或[表格](assets/ledger.png)的实际画面。ZIP 和本地安装版还带有 [HTML 交互演示](assets/visual-studies.html)，可离线打开，安装时不会运行。另有[拖动纸页试排](assets/motion-study.html)和同目录的[弹簧模块](assets/interaction-physics.js)。两者一起保留，按需打开。纯文字客户端可以直接照动效章节实现，无需执行脚本。
+
+
+## 装好后试用
+
+在空白项目里试一句「请用 build-workbench 做一个双击即开的离线工时表，可以改工时并导出明细」。核对日常工作画面、编辑反馈和导出文件是否一致。再换一个长项目名。浏览器里展示的预览、已保存的文件、本机运行过的软件应分别说明。
+
+只会聊天的客户端可以给出代码。先看清完整内容和所需权限，再保存运行。返回内容被截断或只给了设计描述时，仍属未交付。不要把登录信息、令牌或真实客户数据放进试用题。

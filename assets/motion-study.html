@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self' 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海风来信 · 内页调序</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light;--ink:#21342f;--accent:#ad452a;--paper:#f8f6ee;--line:#cbcdc0;--soft:#52645e}
+body{margin:0;min-height:100vh;background:#efece2;color:var(--ink);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:none;padding:0}
+button:focus-visible{outline:3px solid #15716b;outline-offset:4px}
+button:disabled{opacity:.4;cursor:default}
+svg{display:block}
+main{max-width:1384px;margin:0 auto;padding:0 clamp(18px,5vw,84px) 14px}
+header,footer,.line,.toolbar,.control,.cell,.brand,.go,.folio,.tools{display:flex;align-items:center}
+header{height:66px;border-bottom:1px solid var(--line);gap:13px}
+.brand{gap:9px;font-size:15px;letter-spacing:.12em;font-weight:700}
+.brand svg{width:31px}
+.bar{height:15px;border-left:1px solid #bbbdb1}
+.stamp{font-size:12px;letter-spacing:.13em;color:var(--soft)}
+.space{flex:1}
+.id{font:11px Consolas,monospace;color:#657069;letter-spacing:.13em}
+.line{justify-content:space-between;padding:clamp(23px,5vh,60px) 0 clamp(19px,4.4vh,45px);gap:20px}
+h1,p,h2{margin:0}
+h1{font:600 clamp(27px,3vw,46px)/1.25 Georgia,"Songti SC","SimSun",serif;letter-spacing:.05em}
+.kicker{margin-top:8px;color:var(--soft);letter-spacing:.04em;font-size:13px}
+.tools{gap:9px}
+.control{border:1px solid #bec4b8;border-radius:6px;background:#f9f8f2;height:36px;gap:8px;padding:0 12px;white-space:nowrap;font-size:13px}
+.control:hover:enabled{background:#fffefa;border-color:#8d9d93}
+#bed{--pad:clamp(13px,2.3vw,34px);position:relative;background:radial-gradient(#3d594c1c .85px,transparent .95px) 0 0/13px 13px,#e2e4d9;border:1px solid #c9cfc1;border-radius:9px;padding:calc(var(--pad) + 12px) var(--pad) var(--pad);user-select:none}
+#slots{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.95vw,29px)}
+.slot{min-width:0}
+.socket{position:relative;aspect-ratio:.716;border-radius:2px;background:#72857a10;outline:1px dashed #a8b2a5;outline-offset:-1px}
+.folio{margin-top:13px;font:13px/20px Consolas,monospace;align-items:baseline;gap:10px;color:#465954}
+.folio:after{content:"";border-top:1px solid #bbc3b7;flex:1;align-self:center}
+.folio span{font:12px "Microsoft YaHei UI",sans-serif;letter-spacing:.18em;order:2}
+.folio b{font-weight:400}
+.slot.current .folio{color:var(--accent)}
+.slot.current .folio:after{border-top:2px solid var(--accent)}
+.slot.current .folio b{font-weight:bold}
+.sheet{position:absolute;left:0;top:0;padding:0;touch-action:none;cursor:grab;text-align:left;background:var(--paper);border-radius:1px;box-shadow:0 1px 2px #152e2740,0 5px 11px -4px #273b313d,0 12px 25px -11px #243a2a36;transform-origin:50% 55%}
+.sheet svg{width:100%;height:100%;pointer-events:none}
+.sheet[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:4px;z-index:2}
+.sheet:focus-visible{outline:3px solid #0e635c;outline-offset:5px}
+.sheet:hover{box-shadow:0 1px 2px #152e2740,0 8px 20px -5px #24342f66}
+.sheet.grab{z-index:4;cursor:grabbing;box-shadow:0 8px 9px -4px #142e2433,0 23px 40px -10px #1a32285c;outline:0}
+#bed.carry{cursor:grabbing}
+.carry .current .socket{background-color:#ad452a14;outline:2px dashed #a3513e;outline-offset:3px}
+.toolbar{padding:19px 0 21px;gap:12px;border-bottom:1px solid var(--line)}
+#status{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.key{font:12px Consolas,monospace;color:#606e61}
+footer{gap:18px;color:var(--soft);padding:16px 0;font-size:12px}
+footer button{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#fault{color:#962c14;font-weight:bold}
+@media(max-width:820px){main{padding:0 20px 12px}header{height:55px}.line{gap:10px;padding:26px 0 19px}.kicker{font-size:12px}.folio{gap:4px}.key,.id{display:none}.control{padding:0 10px}.toolbar{padding:15px 0}.tools{gap:7px}.toolbar .control{height:33px}}
+@media(max-width:620px){.line{align-items:flex-start;flex-wrap:wrap}main{padding:0 14px}.id,.folio:after{display:none}.folio{margin-top:10px;font-size:11px;justify-content:space-between}.folio span{font-size:11px;letter-spacing:0}.toolbar{gap:6px;flex-wrap:wrap}#status{flex:1;min-width:138px;font-size:13px}.control{font-size:12px;padding:0 8px}.toolbar .space{display:none}footer{gap:8px}.stamp{font-size:11px}}
+@media(max-width:415px){.folio span{display:none}.folio{justify-content:center}.toolbar{padding:10px 0}#status{flex-basis:100%}header{gap:7px}.brand{font-size:13px}.bar{display:none}}
+/* The keel is the pivot. Only the artwork within the print moves. */
+/* Motion belongs to the ink inside the trim. The page edges and targets stay still. */
+.sheet>svg>svg{will-change:transform;overflow:hidden}
+.sunrise,.gulls,.fronds,.boat,.ripple,.reflection,.beam,.glint,.spark,.warmth,.haze,.wakepath{transform-box:fill-box;transform-origin:center;will-change:transform,opacity}
+.fronds{transform-origin:66% 99%}
+.boat{transform-origin:51% 95%}
+.beam{transform-origin:0 46%;opacity:.58}
+.ripple{opacity:0}
+.sunrise{transform-origin:center}
+.warmth{opacity:.06}
+@media(prefers-reduced-motion:no-preference){
+.ambient-run .sunrise{animation:sunrise 4.8s ease-in-out}
+.ambient-run .gulls{animation:coast 4.85s ease-in-out}
+.ambient-run .glint{animation:glint 4.6s ease-in-out}
+.ambient-run .fronds{animation:breeze 4.45s .25s ease-in-out}
+.ambient-run .warmth{animation:warmth 4.3s .27s ease-in-out}
+.ambient-run .boat{animation:tide 4.85s .05s ease-in-out}
+.ambient-run .ripple{animation:wake 2.1s .35s ease-in-out 2}
+.ambient-run .reflection{animation:current 4.6s ease-in-out}
+.ambient-run .wakepath{animation:sea 4.75s ease-in-out}
+.ambient-run .beam{animation:beam 4.72s .14s ease-in-out}
+.ambient-run .spark{animation:sparkle 4.5s .36s ease-in-out}
+.ambient-run .haze{animation:moonlight 4.2s .35s ease-in-out}
+}
+@keyframes sunrise{0%,100%{transform:none}36%{transform:translateY(-17px) scale(1.055)}68%{transform:translateY(-10px) scale(1.025)}}
+@keyframes coast{0%,100%{transform:none}34%{transform:translate(16px,-7px) rotate(3deg)}68%{transform:translate(6px,-13px) rotate(-2deg)}}
+@keyframes glint{0%,100%{transform:none}35%{transform:scaleX(1.4) translateX(-6px);opacity:.58}70%{transform:translateX(6px) scaleX(.92);opacity:1}}
+@keyframes breeze{0%,100%{transform:none}23%{transform:rotate(-5.1deg) skewX(-1.2deg)}54%{transform:rotate(3.4deg)}80%{transform:rotate(-1.9deg)}}
+@keyframes warmth{0%,100%{transform:translateX(-28px);opacity:.06}37%{transform:translateX(19px);opacity:.32}70%{transform:translateX(10px);opacity:.12}}
+@keyframes tide{0%,100%{transform:none}22%{transform:translate(12px,-10px) rotate(4.5deg)}52%{transform:translate(2px,3px) rotate(-3.65deg)}77%{transform:translate(-8px,-6px) rotate(1.5deg)}}
+@keyframes wake{0%{transform:scaleX(.5);opacity:0}42%{opacity:.96}100%{transform:scaleX(1.65) translateY(10px);opacity:0}}
+@keyframes current{0%,100%{transform:none}24%{transform:translateX(-13px);opacity:.62}66%{transform:translateX(12px)}}
+@keyframes sea{0%,100%{transform:none}31%{transform:translate(0,-5px) skewY(2deg)}66%{transform:translate(-4px,4px) skewY(-1deg)}}
+@keyframes beam{0%,100%{transform:none;opacity:.58}24%{transform:rotate(-19deg);opacity:.98}62%{transform:rotate(13deg);opacity:.74}87%{transform:rotate(-3deg);opacity:.9}}
+@keyframes sparkle{0%,100%{opacity:.85}21%{opacity:.42}48%{opacity:1}77%{opacity:.64}}
+@keyframes moonlight{0%,100%{opacity:.24;transform:scale(.96)}50%{opacity:.75;transform:scale(1.12)}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="#24483d" aria-hidden="true"><path d="M2 5Q9 4 15 8V28Q8 24 2 26Z"/><path d="M17 8Q24 4 30 5V26Q23 24 17 28Z"/><path stroke="#edd09b" stroke-width="1.6" fill="none" d="M6 12Q10 12 12 14M6 16Q10 16 12 18M21 13Q24 11 27 11"/></svg>纸间</div><i class="bar"></i><div class="stamp">内页调序</div><span class="space"></span><span class="id">VOL. 04　/　PROOF</span><span class="stamp">交互样例</span></header>
+<div class="line"><div><h1>海风来信</h1><p class="kicker">拖动纸页试排，松手确定。拖出底板或按 Esc 取消。</p></div><div class="tools">
+<button class="control" id="undo" disabled title="撤销 Ctrl + Z"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2 2 6l4 4M2 6h8a4 4 0 0 1 0 8H7"/></svg>撤销</button>
+</div></div>
+<div id="bed" role="group" aria-label="四张可拖动的内页"><div id="slots" aria-hidden="true"></div></div>
+<div class="toolbar">
+<div id="status" role="status"></div><span class="space"></span>
+<span class="key">选中后可按 ← →</span>
+<button class="control" id="prev">← 前移</button><button class="control" id="next">后移 →</button>
+</div>
+<footer><span>示例只在本页运行，刷新恢复原顺序。</span><span class="space"></span><button id="reset">还原顺序</button></footer>
+<div id="fault" role="alert"></div>
+</main>
+<script src="./interaction-physics.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pageNames=['破晓','午后','潮汐','入夜'];
+const number=i=>String(i+1).padStart(2,'0');
+const art=[
+// Original vector plates keep the example completely local.
+`<path fill="#e9ac73" d="M0 0h360v470H0Z"/>
+<g class="sunrise"><circle cx="185" cy="184" r="132" fill="#ffd49c" opacity=".18"/><circle cx="185" cy="184" r="106" fill="#ffe6ad" opacity=".34"/><circle cx="185" cy="184" r="84" fill="#ffedc1"/></g>
+<path fill="#c46545" d="M0 160l80 32 43 28 92-30 60 8 85-43v260H0Z"/>
+<path fill="#a04a31" d="M0 205l93 17 75 30 116-26 76-42v255H0Z"/>
+<path fill="#294d47" d="M0 224q87 7 167 66L360 207V470H0Z"/>
+<path fill="#e7bd80" d="M0 286h360v184H0Z"/>
+<path fill="#24463e" d="M360 247q-72 5-139 64l19 9-109 20-35 20-96 11v99h360Z"/>
+<path fill="#163931" d="M0 256q100 19 119 49L0 340ZM0 380l86-21 95 60 179-22v73H0Z"/>
+<path class="glint" stroke="#fff3cd" stroke-width="3" d="M153 295h43m-27 6h40m-68 6h38m-14 8h29m-72 10h39"/>
+<g class="gulls" fill="none" stroke="#592f24" stroke-width="2"><path d="M237 75q10-3 15 6 4-12 17-12M207 120q7-3 14 3 3-9 14-10M87 151q7-2 11 3 3-7 12-7"/></g>`,
+`<path fill="#9ebbb0" d="M0 0h360v470H0Z"/>
+<path fill="#faf0d6" d="M0 293Q70 232 137 239V124L222 73V0h138v470H0Z"/>
+<path fill="#e0ca9c" d="M137 124H327V365H137Z"/>
+<path fill="#af522d" d="M42 0H0v470h360V277H172v-87c0-84-38-134-130-134Z"/>
+<path fill="#ecd9a9" d="M0 271h295v199H0Z"/>
+<path fill="#397069" d="M64 309v-94a67 67 0 0 1 134 0v94Z"/>
+<path fill="#194b44" d="M88 309v-81c0-35 21-59 55-78-44-9-79 28-79 65v94Z"/>
+<path fill="#f8eaca" d="M41 309h216v30H41Zm-27 39h261v30H14ZM0 388h308v30H0Zm0 40h348v42H0Z"/>
+<path fill="#cf7950" d="M41 338h216l18 10H14Zm-27 40h261l33 10H0Zm-14 40h308l40 10H0Z"/>
+<path fill="#873e22" d="M360 137l-61 24v224l61 33Z"/>
+<g class="warmth" fill="#fff6c7"><path d="M-35 0h122l226 470h-96zM146 0h35l175 355v66Z"/></g>
+<path class="fronds" fill="#1c5042" d="M282 425q-85-71-148-66 80 2 135 45-111-87-112-175 65 35 118 158-33-129-6-196 27 98 12 201 18-130 79-176v50q-54 65-70 128 42-60 70-68v30q-22 12-65 60l65-29v38Z"/>
+<path fill="#cd6a38" d="M228 411h103l-12 59h-76Z"/>`,
+`<path fill="#bbd2c9" d="M0 0h360v470H0Z"/>
+<path fill="#f8eccb" d="M0 121q73-61 133-20t108-1q79-37 119-26v396H0Z"/>
+<path fill="#689081" d="M0 168l52 9 44-22 22 9 62-36 74 39 66-6 40 18v291H0Z"/>
+<path fill="#265c5b" d="M0 192h360v278H0Z"/>
+<path fill="#e6b659" d="M0 252q32 49 117 48 139-2 243-81v251H0Z"/>
+<path fill="#f8e5c3" d="M0 293q163 111 360-37v214H0Z"/>
+<path fill="#51897e" d="M0 342q164 90 360-52v180H0Z"/>
+<path fill="#14434b" d="M0 414Q150 312 360 432v38H0Z"/>
+<g class="wakepath" fill="none" stroke="#f8eccb" stroke-width="3"><path d="M0 368Q99 430 240 364t120-60M30 451q142-60 330 13M0 397Q112 455 240 384T360 326M0 421Q139 476 275 378T360 348"/></g>
+<path class="reflection" stroke="#f6efcc" stroke-width="3" d="M0 230h68m139 6h73m-200 6h29m-96 17h36m134-51h68M102 269h84"/>
+<path class="ripple" d="M116 260h47m22 0h33m-63 6h41" stroke="#fff4d9" stroke-width="2.6" stroke-linecap="round"/>
+<g class="boat"><path fill="#fff4d9" d="M135 237l44-99v99ZM183 168l32 69h-32Z"/>
+<path fill="#d8603b" d="M128 242h95l-14 13h-68Z"/></g>`,
+`<path fill="#162e3e" d="M0 0h360v470H0Z"/>
+<g class="haze" opacity=".24" fill="#fde9bd"><circle opacity=".08" cx="236" cy="121" r="96"/><circle opacity=".12" cx="236" cy="121" r="75"/></g>
+<circle cx="236" cy="121" r="57" fill="#f9de9c"/><circle cx="212" cy="103" r="53" fill="#162e3e"/>
+<path stroke="#fdedbc" stroke-width="2" d="M89 72v18m-9-9h18M318 199v16m-8-8h16M146 181v11m-5-6h11M257 46v8m-4-4h8"/>
+<g class="spark" fill="#ffedc4">${Array.from({length:38},(_,i)=>'<circle cx="'+(i*233%340+10)+'" cy="'+(i*i*71%235+10)+'" r="'+(i%3*.45+.7)+'"/>').join('')}</g>
+<path fill="#427679" d="M0 316l45-41 67-11 61-34 59 26 70 5 58-41v250H0Z"/>
+<path fill="#285461" d="M0 280l57 32 68-5 60-34 38 17 42-7 95 19v168H0Z"/>
+<path fill="#153240" d="M0 320q89-68 194 6l166-27v171H0Z"/>
+<defs><linearGradient id="rays"><stop stop-color="#ffdf81" stop-opacity=".97"/><stop offset="1" stop-color="#fadb91" stop-opacity=".14"/></linearGradient></defs>
+<path class="beam" fill="url(#rays)" d="M193 207L397 159V268L193 217Z"/>
+<path fill="#fae8bd" d="M168 326l7-102h22l12 102Z"/>
+<path fill="#b54a36" d="M170 291h35l2 20h-38Zm3-45h27l2 22h-31Zm-12-23h48v9h-48Zm5-22 20-19 20 19Z"/>
+<path fill="#ffd475" d="M176 205h20v15h-20Z"/>
+<path fill="#0d2631" d="M0 387q77-22 163-66t197 30v119H0Z"/>
+<path class="glint" stroke="#bc985f" stroke-width="3" d="M127 437h64m10-9h26m14-12h35m-61-58h37m-75 50h25"/>`
+];
+const paper=['A.M. 05:40','P.M. 12:15','P.M. 04:50','P.M. 09:10'];
+function plate(i) {
+  return '<svg viewBox="0 0 360 503" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="503" fill="#fbf7e9"/><svg x="13" y="13" width="334" height="435" viewBox="0 0 360 470" preserveAspectRatio="none">'+art[i]+'</svg><text x="16" y="483" font-size="21" font-weight="600" letter-spacing="4" fill="#20332e" font-family="SimSun,serif">'+pageNames[i]+'</text><text x="344" y="482" font-size="14" fill="#405449" text-anchor="end" font-family="Consolas,monospace">'+paper[i]+'</text></svg>';
+}
+const bed=$('bed'), media=matchMedia('(prefers-reduced-motion: reduce)');
+if(!window.WorkbenchMotion) $('fault').textContent='请将同一版本的 interaction-physics.js 放在本页旁边，再重新打开。';
+else run();
+function run(){
+ const {spring}=WorkbenchMotion;
+ // X can travel the whole spread. Extra damping keeps overshoot to a few pixels.
+ let order=[0,1,2,3],selected=1,history=[],held=null,frame=0,previous=0,positions=[],show=[];
+ const moves=()=>!media.matches;
+ WorkbenchMotion.idleCue(document.body,{busy:()=>Boolean(held||frame),duration:5200,rest:2500,wait:3200});
+
+ const pages=order.map(index=>{
+   $('slots').insertAdjacentHTML('beforeend','<div class="slot"><div class="socket"></div><div class="folio"><b>'+number(index)+'</b><span></span></div></div>');
+   const el=document.createElement('button');
+   el.className='sheet';el.innerHTML=plate(index);el.type='button';
+   el.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
+   el.addEventListener('pointerdown',e=>begin(index,e));
+   el.addEventListener('click',e=>{if(e.detail===0&&!held){selected=index;paint(order)}});
+   el.addEventListener('keydown',e=>{
+     if(held)return;
+     if(['ArrowRight','ArrowLeft'].includes(e.key)){
+       e.preventDefault();selected=index;step(e.key==='ArrowLeft'?-1:1);
+     }
+   });
+   bed.append(el);
+   return {el,x:spring(0,{damping:.88,epsilon:.1}),y:spring(0,{epsilon:.1}),rot:spring(0,{epsilon:.05}),dest:0};
+ });
+ const slots=Array.from(document.querySelectorAll('.slot'));
+ const xform=(p,x,y,a)=>{p.el.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+a+'deg)'};
+ function draw(t){
+   const dt=(t-previous)/1000;previous=t;frame=0;let repeat=false;
+   for(const [i,p] of pages.entries()){
+      if(held?.drag&&held.id===i)continue;
+      const x=p.x.step(p.dest,dt),y=p.y.step(0,dt),rot=p.rot.step(0,dt);
+      xform(p,x,y,rot);
+      if(!p.x.settled(p.dest)||!p.y.settled(0)||!p.rot.settled(0))repeat=true;
+   }
+   if(repeat)frame=requestAnimationFrame(draw);
+ }
+ function paint(seq,instant=false){
+   show=seq;
+   if(instant||!moves()){cancelAnimationFrame(frame);frame=0}
+   for(const [at,i] of seq.entries()){
+     const p=pages[i],active=i===selected,slot=slots[at];
+     p.el.setAttribute('aria-pressed',String(active));p.el.setAttribute('aria-label',pageNames[i]+'，第 '+(at+1)+' 页');
+     slot.classList.toggle('current',active);slot.querySelector('span').textContent=pageNames[i];
+     p.dest=positions[at].x;
+     if((instant||!moves())&&!(held?.drag&&held.id===i))xform(p,p.x.reset(p.dest),p.y.reset(0),p.rot.reset(0));
+   }
+   if(!instant&&moves()&&!frame){previous=performance.now();frame=requestAnimationFrame(draw)}
+   const n=seq.indexOf(selected);
+   $('status').textContent=pageNames[selected]+'　'+(held?.drag?(held.inside?'将排到第 '+(n+1)+' 页':'松开取消'):'第 '+(n+1)+' 页');
+   $('prev').disabled=n===0;$('next').disabled=n===seq.length-1;$('undo').disabled=!history.length;
+ }
+ function layout(){
+   if(held)end(false);
+   const area=bed.getBoundingClientRect();
+   positions=slots.map(el=>{
+     const r=el.querySelector('.socket').getBoundingClientRect();
+     return {x:r.x-area.x-bed.clientLeft,y:r.y-area.y-bed.clientTop,width:r.width,height:r.height,mid:r.x+r.width/2};
+   });
+   for(const {el} of pages){
+      el.style.width=positions[0].width+'px';el.style.height=positions[0].height+'px';el.style.top=positions[0].y+'px';
+   }
+   paint(order,true);
+ }
+ function reordered(to){
+   const next=order.filter(i=>i!==selected);next.splice(to,0,selected);return next;
+ }
+ function commit(next){
+   if(next.join()!==order.join()){history.push({order,selected});if(history.length>24)history.shift();order=[...next]}
+   paint(order);
+ }
+ function step(delta){
+   if(held)return;
+   const n=order.indexOf(selected)+delta;
+   if(n>=0&&n<4)commit(reordered(n));else paint(order);
+ }
+ function undo(){
+   end(false);
+   if(history.length){const item=history.pop();order=item.order;selected=item.selected;paint(order)}
+ }
+ function begin(id,e){
+   if(held||!e.isPrimary||e.button!==0)return;
+   const p=pages[id];selected=id;
+   held={pointer:e.pointerId,id,x:e.clientX,y:e.clientY,start:p.x.value,inside:true,drag:false,area:bed.getBoundingClientRect()};
+   p.el.setPointerCapture(e.pointerId);paint(order);
+ }
+ function track(e){
+   const h=held;if(!h||h.pointer!==e.pointerId)return;
+   const delta=e.clientX-h.x,r=h.area;
+   if(!h.drag&&Math.hypot(delta,e.clientY-h.y)<4)return;
+   const p=pages[h.id];h.drag=true;p.el.classList.add('grab');bed.classList.add('carry');
+   const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+   const x=Math.max(0,Math.min(bed.clientWidth-positions[0].width,h.start+delta));
+   const y=moves()?-Math.min(12,bed.clientWidth*.014):0;
+   const a=moves()?Math.max(-3,Math.min(3,delta*.022)):0;
+   xform(p,p.x.reset(x),p.y.reset(y),p.rot.reset(a));
+   const nearest=positions.reduce((k,pos,j)=>Math.abs(pos.mid-e.clientX)<Math.abs(positions[k].mid-e.clientX)?j:k,0);
+   const changed=h.inside!==inside||h.to!==nearest;
+   h.inside=inside;h.to=nearest;
+   if(changed)paint(inside?reordered(nearest):order);
+ }
+ function end(accept){
+   if(!held)return;
+   const h=held,p=pages[h.id];held=null;
+   if(p.el.hasPointerCapture(h.pointer))p.el.releasePointerCapture(h.pointer);
+   p.el.classList.remove('grab');bed.classList.remove('carry');
+   if(accept&&h.drag&&h.inside)commit(show);else paint(order);
+ }
+ bed.addEventListener('pointermove',track);
+ bed.addEventListener('pointerup',e=>{if(held?.pointer===e.pointerId){track(e);end(true)}});
+ for(const event of ['pointercancel','lostpointercapture'])bed.addEventListener(event,e=>{
+    if(held?.pointer===e.pointerId&&e.target===pages[held.id].el)end(false)
+ });
+ window.addEventListener('blur',()=>end(false));
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'||e.key==='Tab')end(false);
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
+ });
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('undo').onclick=undo;
+ $('reset').onclick=()=>{end(false);commit([0,1,2,3])};
+ media.addEventListener('change',()=>{end(false);paint(order,true)});
+ layout();new ResizeObserver(layout).observe(bed);
+}
+</script></html>

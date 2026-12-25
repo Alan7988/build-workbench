@@ -13,18 +13,18 @@
 ## 复制这一段发给你的 AI
 
 ```text
-请帮我安装 https://github.com/Alan7988/build-workbench 的 build-workbench。读取仓库根目录 INSTALL.md，按当前客户端的实际能力选择安装方式，保留已有修改，安装后验证能否调用。如果只能读取 GitHub，就加载 portable/workbench.txt 在本次对话使用。请明确告诉我是否已永久安装、是否已识别。
+请帮我安装 https://github.com/Alan7988/build-workbench 的 build-workbench。先读 INSTALL.md，按当前客户端的能力安装并验证，保留已有修改。只能读仓库时，在本次对话使用 portable/workbench.txt，读不全就用 portable/quick-start.txt。请说明装到了哪里、客户端是否识别，或是否仅本次有效。
 ```
 
-[查看安装与验证步骤](INSTALL.md) · [直接下载技能包](https://github.com/Alan7988/build-workbench/raw/refs/heads/main/portable/build-workbench.zip)
+[复制短提示词](https://raw.githubusercontent.com/Alan7988/build-workbench/main/portable/quick-start.txt) · [完整 TXT](https://raw.githubusercontent.com/Alan7988/build-workbench/main/portable/workbench.txt) · [下载独立 ZIP](https://github.com/Alan7988/build-workbench/raw/refs/heads/main/portable/build-workbench.zip) · [安装与验证](INSTALL.md)
 
-连接 GitHub 后，能管理本地技能的客户端可执行安装。只能读仓库的聊天助手可在当前对话使用，跨会话保留取决于客户端支持。
+能读写本机技能目录的客户端可以安装。只能聊天时，复制短提示词，把最后一行换成你平常会说的一句话。只读 GitHub 或上传附件通常只对当前对话生效。
 
 ## 开源范围说明
 
 > **本仓库目前仅开源 `build-workbench` 这一个工作台搭建母 Skill**（不含具体业务工作台源码）。
 >
-> **DeepSeek、豆包、WorkBuddy 以及其他 AI 客户端都可以按自己的能力使用这套方法。** 纯聊天可以直接粘贴文字，支持本地技能的工具可以使用完整目录。
+> 按客户端能读取的材料选择入口。短提示词、完整 TXT 和安装版开头共用四个界面设计步骤。具体效果受模型、可输出长度和执行权限影响。
 
 ## 选择入口
 
@@ -39,12 +39,32 @@
 
 ### 第一次交付能看到什么
 
-默认由 AI 根据用途确定一套界面，在交付前先检查最重要的一次操作。比如做对账工具，打开就能对齐原值与差额，点一行即可追溯来源。做修图工具，第一眼是照片，按住可原位对照。已有产品保留认可的风格。想看多稿时可以明确提出。
+把同一份普通数据放进工具，先看工作中的样子，再改一个值并打开导出文件。
 
-能运行且能查看界面的客户端会按[界面检查](references/interface.md)验证画面和操作。纯聊天环境只能提供实现与待测步骤。
+1. **一眼找到要改的东西。** 直接从日常操作画面开始。主操作放在工作对象旁边，少走一层页面。
+2. **看得出数据怎么影响画面。** 例如在对账表改变一笔金额，差额的方向、长度和明细一起更新。换一批数据仍能用。
+3. **静置几秒再动手。** 适合时让物件本身有一处自然微动，间歇停下。文字、按钮和导出内容保持稳定。输入、精读或系统要求减少动态时让画面安静。
+4. **试一次第二批输入。** 换长名字、缩窄窗口、重新打开成品。能运行的客户端要核对实际结果，只能返回文本时给出完整实现和待测项。
+
+已有产品沿用认可的风格。只改文案时走快速修改。更多检查见[界面设计与实机检查](references/interface.md)。
+
+### 两种界面，同一种做法
+
+| 画布上找同一块裁片 | 六笔交易中找差额 |
+| --- | --- |
+| [![鞋样排布，选中裁片与侧栏联动](assets/pattern.png)](assets/pattern.png) | [![账款明细沿同一条零线比较差额](assets/ledger.png)](assets/ledger.png) |
+| 点选裁片，拖动缝份。画布和右栏同步变化。 | 只看有差额的记录，点选一笔核对原值和算式。 |
+
+下载并打开[离线交互样例](assets/visual-studies.html)，可体验画布和报表。新项目会从自己的工作内容决定布局与配色。
+
+**先看静置时的细节。** 解压 ZIP，打开 [assets/motion-study.html](assets/motion-study.html)。不用点任何地方，看看日光、叶影、帆船和灯塔。画面会自行停歇，动手拖动时也会停下。软件跟随系统的减少动态设置。
+
+**试试拖动的手感。** 把《午后》拖到最后一页。松手前看相邻纸页让位，拖出底板取消。也能用方向键调序。请把同目录的[动效模块](assets/interaction-physics.js)一起保留。模块离线运行，编程助手可按项目需要复用。安装不会运行示例。
 
 ### 本次更新
 
+- 只读文字的对话也能拿到完整的四步要求。短版可直接粘贴，完整 TXT 末尾附有独立的网页微动函数。
+- 独立 ZIP 包含两张工作画面、可离线操作的样例和交互模块。新项目按自己的业务重新构图。
 - 按快速修改、功能迭代、产品开发和发布验收选择流程。小改按影响范围验证。
 - 增加产品调研、模块设计、AI 通道隔离、启动诊断、回归用例和发布核对。详见[工程检查](references/engineering.md)。
 - 增加界面检查、九阶段交付和流程卡。已有项目可继续沿用原结构。更新前保存旧版，回退时恢复原 Skill 目录。
@@ -64,8 +84,8 @@
 
 1. **只聊需求，不学代码**：不用懂前端框架、不用先选技术栈，先还原你上一次怎么干活、哪一步最烦、哪一步必须自己拍板；
 2. **实机压测防翻车**：做完界面不能盲交，要求 AI 打开真软件截实机图、缩窄窗口与改缩放压测，中文不挤、按钮不裁才过关；
-3. **真桌面软件封装**：自带专属图标、双击静默打开不弹黑框、关窗安全收后台、内置静默更新与失败回滚，优先复用本机已登录订阅/CLI 与预算封顶；
-4. **先查开源、改版不动旧档**：遇到非平凡模块先查 GitHub 现成开源方案；以后改版先拿副本验证，换一份新素材跑通第二遍才准交付。
+3. **桌面交付**。按需求提供图标和双击入口，核对关闭、重开和数据恢复。需要接入 AI、后台运行或在线更新时，先确认平台、权限与费用。
+4. **保护旧档**。在允许联网时可调研成熟的开源方案。改版先在副本上验证，再换一份新素材复测。
 
 ---
 
@@ -113,14 +133,21 @@ npx skills add Alan7988/build-workbench
 
 ```text
 build-workbench/
-├── SKILL.md                   # 主技能说明书（5 步工作流产品化与软件落地总纲）
+├── SKILL.md                   # 界面设计四步与工作流产品化总纲
 ├── portable/                  # 可复制提示词、完整 TXT 与独立 ZIP
 ├── INSTALL.md                 # 通用安装与验证指南
 ├── scripts/install.py         # 本地安装及只读核验
 ├── scripts/package.py         # 维护者生成与校验通用版
+├── scripts/check_install.py   # 在临时目录核对首次安装、重复安装与已有改动保护
+├── scripts/check_motion.cjs   # 离线检验微动、弹簧响应与吸附边界
 ├── agents/
 │   └── openai.yaml            # Codex / Agent 元信息与默认触发提示
 ├── assets/
+│   ├── visual-studies.html     # 画布和数据表两种离线交互样例
+│   ├── pattern.png             # 画布示例工作画面
+│   ├── ledger.png              # 表格示例工作画面
+│   ├── motion-study.html      # 排页、插入预览、取消与撤销
+│   ├── interaction-physics.js # 静置微动、弹簧与候选落点计算
 │   └── workflow-card.md       # 工作台流程卡与软件交付验收记录模板
 ├── references/
 │   ├── engineering.md         # 模块设计、回归、自检与版本检查

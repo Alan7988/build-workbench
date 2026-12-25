@@ -2,7 +2,7 @@
 import argparse
 import os
 from pathlib import Path
-from package import build
+from package import build, skill_bytes
 
 
 def main():
@@ -33,7 +33,7 @@ def main():
             with out.open("xb") as stream:
                 stream.write(body)
     mismatches = [n for n, body in files.items() if not (dest / n).is_file()
-                  or (dest / n).read_bytes().replace(b"\r\n", b"\n") != body]
+                  or skill_bytes(dest / n) != body]
     if mismatches:
         raise SystemExit(f"Missing or different at {dest}: {mismatches}. No existing files replaced.")
     print("Verified" if exists else "Installed and verified", len(files), "files:", dest)
